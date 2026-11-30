@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>카드뉴스 3 — 신청 자격 체크</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Pretendard";src:url("ds/bokduck/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 80px 72px 56px; display: flex; flex-direction: column; gap: 40px; background: #FFF4E6; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; color: #2B1D16; word-break: keep-all">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 26px; font-weight: 700; letter-spacing: 0.2em; color: #B83A22">CHECK</span>
+    <h2 style="margin: 0; font-size: 72px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.15">나도 신청할 수 있을까?</h2>
+    <p style="margin: 0; font-size: 32px; color: #6B5648">4개 다 해당되면 일단 넣어볼 만함</p>
+  </div>
+  <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 20px">
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 26px 36px; display: flex; gap: 28px; align-items: flex-start">
+      <span style="flex: 0 0 64px; height: 64px; border-radius: 999px; background: #E8603C; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B1D16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 40px; font-weight: 800">나이 만 19~39세</b><span style="font-size: 32px; font-weight: 600; color: #4A3A30">공고일 기준으로 계산</span></div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 26px 36px; display: flex; gap: 28px; align-items: flex-start">
+      <span style="flex: 0 0 64px; height: 64px; border-radius: 999px; background: #E8603C; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B1D16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 40px; font-weight: 800">본인 무주택</b><span style="font-size: 32px; font-weight: 600; color: #4A3A30">세대원 포함 여부는 공고마다 다름</span></div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 26px 36px; display: flex; gap: 28px; align-items: flex-start">
+      <span style="flex: 0 0 64px; height: 64px; border-radius: 999px; background: #E8603C; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B1D16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 40px; font-weight: 800">소득 기준 120% 이하</b><span style="font-size: 32px; font-weight: 600; color: #4A3A30">도시근로자 월평균 소득 기준</span></div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 26px 36px; display: flex; gap: 28px; align-items: flex-start">
+      <span style="flex: 0 0 64px; height: 64px; border-radius: 999px; background: #E8603C; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2B1D16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 40px; font-weight: 800">자산 3.45억 이하</b><span style="font-size: 32px; font-weight: 600; color: #4A3A30">자동차 가액은 따로 봄</span></div>
+    </div>
+    <div style="border: 3px solid #B83A22; border-radius: 24px; padding: 24px 32px; display: flex; gap: 20px; align-items: center">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B83A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <span style="font-size: 30px; font-weight: 700; color: #B83A22">숫자는 공고마다 달라요. 신청 전 공고문 원문 꼭 확인!</span>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <svg viewBox="0 0 184 184" width="48" height="48" aria-hidden="true"><g transform="translate(-22 -8)"><path fill="#FFB547" d="M140 102 C168 96 194 100 197 114 C199 128 176 134 140 136Z"/><path fill="#E8603C" d="M86 20 C93 15 103 15 110 20 L158 56 C163 60 166 66 166 72 V166 C166 177 157 186 146 186 H50 C39 186 30 177 30 166 V72 C30 66 33 60 38 56Z"/><circle fill="#2B1D16" cx="120" cy="92" r="11"/></g></svg>
+      <span style="font-size: 26px; font-weight: 700">@bokduck.studio</span>
+    </div>
+    <span style="font-size: 26px; font-weight: 600; color: #6B5648">3 / 5</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

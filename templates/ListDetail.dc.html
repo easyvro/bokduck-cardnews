@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>체크리스트 2 — 항목 자세히</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Pretendard";src:url("ds/bokduck/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 80px 72px 56px; display: flex; flex-direction: column; gap: 40px; background: #FFF4E6; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; color: #2B1D16; word-break: keep-all">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 26px; font-weight: 800; letter-spacing: 0.2em; color: #B83A22">CHECK 01</span><h2 style="margin: 0; font-size: 72px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; color: #2B1D16">등기부 다시 떼기</h2><p style="margin: 0; font-size: 36px; font-weight: 600; color: #4A3A30">계약 때 본 등기부는 그날 기준일 뿐</p></div>
+<div style="background: #FFFFFF; border-radius: 28px; padding: 40px 44px; display: flex; flex-direction: column; gap: 28px">
+<b style="font-size: 34px; font-weight: 900; color: #B83A22">이렇게 확인</b>
+<div style="display: flex; gap: 20px; align-items: flex-start"><span style="flex: 0 0 52px; height: 52px; border-radius: 999px; background: #2B1D16; color: #FFFFFF; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 36px; font-weight: 700; line-height: 1.4">인터넷등기소에서 열람 (수수료 몇백 원)</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start"><span style="flex: 0 0 52px; height: 52px; border-radius: 999px; background: #2B1D16; color: #FFFFFF; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 36px; font-weight: 700; line-height: 1.4">갑구: 압류 · 가압류 · 가처분 새로 생겼는지</span></div>
+<div style="display: flex; gap: 20px; align-items: flex-start"><span style="flex: 0 0 52px; height: 52px; border-radius: 999px; background: #2B1D16; color: #FFFFFF; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 36px; font-weight: 700; line-height: 1.4">을구: 근저당 금액이 계약 때와 같은지</span></div>
+</div>
+<div style="flex: 1 1 auto; background: #2B1D16; border-radius: 28px; padding: 40px 44px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<span style="font-size: 30px; font-weight: 800; color: #FFB547; letter-spacing: 0.1em">왜?</span>
+<p style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.4; color: #FFFFFF">계약 후 잔금 사이에 집주인이 대출을 더 받으면, 내 보증금 순위가 밀릴 수 있음</p>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between"><div style="display: flex; align-items: center; gap: 14px"><svg viewBox="0 0 184 184" width="48" height="48" aria-hidden="true"><g transform="translate(-22 -8)"><path fill="#FFB547" d="M140 102 C168 96 194 100 197 114 C199 128 176 134 140 136Z"/><path fill="#E8603C" d="M86 20 C93 15 103 15 110 20 L158 56 C163 60 166 66 166 72 V166 C166 177 157 186 146 186 H50 C39 186 30 177 30 166 V72 C30 66 33 60 38 56Z"/><circle fill="#2B1D16" cx="120" cy="92" r="11"/></g></svg><span style="font-size: 28px; font-weight: 800; color: #2B1D16">@bokduck.studio</span></div><span style="font-size: 28px; font-weight: 800; color: #B83A22">2 / 3</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

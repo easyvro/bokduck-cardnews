@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>금액대 표지 — 큰 숫자와 TOP5</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Pretendard";src:url("ds/bokduck/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 80px 72px 56px; display: flex; flex-direction: column; gap: 40px; background: #FFF4E6; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; color: #2B1D16; word-break: keep-all">
+<div style="background: #E8603C; margin: -80px -72px 0; padding: 52px 72px 40px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><span style="background: #FFB547; color: #2B1D16; font-size: 32px; font-weight: 800; padding: 8px 24px; border-radius: 999px">시드 3억 이하</span><span style="background: #2B1D16; color: #FFFFFF; font-size: 32px; font-weight: 800; padding: 8px 24px; border-radius: 999px">수도권</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px; margin-top: 8px"><span style="font-size: 200px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; color: #FFFFFF">3억</span><span style="font-size: 52px; font-weight: 900; color: #2B1D16; line-height: 1.2">으로<br>가능한</span></div>
+<h1 style="margin: 0; font-size: 64px; line-height: 1.15; font-weight: 900; letter-spacing: -0.04em; color: #FFFFFF">역세권 동네 TOP 5</h1>
+</div>
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+<div style="display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 20px; align-items: center; background: #FFFFFF; border-radius: 22px; padding: 16px 26px"><b style="font-size: 44px; font-weight: 900; color: #B83A22">1</b><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 40px; font-weight: 900; letter-spacing: -0.03em">OO구 OO동</b><span style="font-size: 28px; font-weight: 700; color: #4A3A30">7호선 · 도보 5분</span></div><span style="background: #FFF1DE; font-size: 30px; font-weight: 800; padding: 8px 18px; border-radius: 999px; font-variant-numeric: tabular-nums">강남 35분</span></div>
+<div style="display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 20px; align-items: center; background: #FFFFFF; border-radius: 22px; padding: 16px 26px"><b style="font-size: 44px; font-weight: 900; color: #B83A22">2</b><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 40px; font-weight: 900; letter-spacing: -0.03em">OO시 OO동</b><span style="font-size: 28px; font-weight: 700; color: #4A3A30">GTX-A 예정 · 도보 8분</span></div><span style="background: #FFF1DE; font-size: 30px; font-weight: 800; padding: 8px 18px; border-radius: 999px; font-variant-numeric: tabular-nums">강남 28분</span></div>
+<div style="display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 20px; align-items: center; background: #FFFFFF; border-radius: 22px; padding: 16px 26px"><b style="font-size: 44px; font-weight: 900; color: #B83A22">3</b><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 40px; font-weight: 900; letter-spacing: -0.03em">OO구 OO동</b><span style="font-size: 28px; font-weight: 700; color: #4A3A30">2호선 · 도보 7분</span></div><span style="background: #FFF1DE; font-size: 30px; font-weight: 800; padding: 8px 18px; border-radius: 999px; font-variant-numeric: tabular-nums">강남 40분</span></div>
+<div style="display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 20px; align-items: center; background: #FFFFFF; border-radius: 22px; padding: 16px 26px"><b style="font-size: 44px; font-weight: 900; color: #B83A22">4</b><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 40px; font-weight: 900; letter-spacing: -0.03em">OO시 OO동</b><span style="font-size: 28px; font-weight: 700; color: #4A3A30">신분당선 · 도보 10분</span></div><span style="background: #FFF1DE; font-size: 30px; font-weight: 800; padding: 8px 18px; border-radius: 999px; font-variant-numeric: tabular-nums">강남 32분</span></div>
+<div style="display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 20px; align-items: center; background: #FFFFFF; border-radius: 22px; padding: 16px 26px"><b style="font-size: 44px; font-weight: 900; color: #B83A22">5</b><div style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 40px; font-weight: 900; letter-spacing: -0.03em">OO구 OO동</b><span style="font-size: 28px; font-weight: 700; color: #4A3A30">9호선 · 도보 6분</span></div><span style="background: #FFF1DE; font-size: 30px; font-weight: 800; padding: 8px 18px; border-radius: 999px; font-variant-numeric: tabular-nums">강남 30분</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between"><div style="display: flex; align-items: center; gap: 14px"><svg viewBox="0 0 184 184" width="48" height="48" aria-hidden="true"><g transform="translate(-22 -8)"><path fill="#FFB547" d="M140 102 C168 96 194 100 197 114 C199 128 176 134 140 136Z"/><path fill="#E8603C" d="M86 20 C93 15 103 15 110 20 L158 56 C163 60 166 66 166 72 V166 C166 177 157 186 146 186 H50 C39 186 30 177 30 166 V72 C30 66 33 60 38 56Z"/><circle fill="#2B1D16" cx="120" cy="92" r="11"/></g></svg><span style="font-size: 28px; font-weight: 800; color: #2B1D16">@bokduck.studio</span></div><span style="font-size: 28px; font-weight: 800; color: #B83A22">넘기면 동네별 포인트 →</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
