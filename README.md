@@ -11,6 +11,7 @@
   - ⑤ 지역 이슈: `LocalCover` `LocalDetail`
   - ⑥ 편 가르기: `VersusCard` (1장 완결)
   - 공통 마지막 장: `CommonOutro` (②~⑤ 뒤에 붙임)
+  - Threads 숫자 카드: `ThreadsStat` (흰 바탕 1장, 검증된 숫자 비교·변화를 보여줄 때만. 출처 줄 필수)
 - `tools/render.py` — `.dc.html` → PNG 변환 (Playwright + Chrome)
 - `fonts/` — Pretendard Variable (SIL Open Font License)
 - `YYYY-MM-DD-주제/` — 날짜별 게시 이미지. 파일명 `YYYY-MM-DD-주제-N.png`
