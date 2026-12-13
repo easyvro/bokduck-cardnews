@@ -1,0 +1,7 @@
+@font-face{font-family:P;src:url("{{FONT}}") format("woff2");font-weight:45 920}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E6;font-family:P,sans-serif;color:#2B1D16;word-break:keep-all}
+.abs{position:absolute}
+.brand{left:80px;top:150px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800}
+.chip{left:80px;top:250px;font-size:34px;font-weight:900;padding:12px 28px;border-radius:999px;background:#2B1D16;color:#FFF4E6}
+.src{left:80px;right:200px;bottom:150px;font-size:26px;font-weight:600;color:#6B5648;line-height:1.45}
