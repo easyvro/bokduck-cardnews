@@ -18,7 +18,7 @@
 </style></head><body>
 <script>
 const D={chip:'📰 오늘의 부동산 뉴스',title:'서울 아파트 전셋값',sub:'한국부동산원 전세가격지수 · 2026.11.30 기준',
-label:'서울 아파트 전세가격지수',from:100,to:104.03,dec:2,line:'2022년 1월 최고 103.83',lineVal:103.83,stamp:'전세대란 고점 돌파',
+label:'서울 아파트 전세가격지수',from:102.5,to:104.03,dec:2,line:'2022년 1월 최고 103.83',lineVal:103.83,stamp:'전세대란 고점 돌파',
 rows:[['▼','#6B5648','매매','2주째 하락',2,'주'],['▲','#E8603C','전세','96주째 상승',96,'주']],
 cta:['내년 전세 만기라면','갱신권부터<br>계산해 두세요','“내리겠지”는 위험'],
 src:'출처 · 한국부동산원 주간 아파트 가격 동향 (지수 11.30 기준 · 연속 주수 12.7 기준)'};
@@ -35,16 +35,16 @@ $('lab').textContent=D.label;$('line').querySelector('span').textContent=D.line;
 $('g2').innerHTML=D.rows.map((r,i)=>`<div class="row" id="r${i}"><div class="ar" style="background:${r[1]}">${r[0]}</div><b>${r[2]}</b><span style="color:${r[1]}"></span></div>`).join('');
 const c=$('cta').children;c[0].textContent=D.cta[0];c[1].innerHTML=D.cta[1];c[2].textContent=D.cta[2];$('src').textContent=D.src;
 function draw(t){deco(t);
- show('brand',t,0,0.4,20);pop('chip',t,0.1);show('title',t,0.3);show('sub',t,0.6);
- show('lab',t,1.1,0.4,30);show('line',t,1.2,0.4,0);
- const v=D.from+(D.to-D.from)*eo(pr(t,1.4,4.2));const n=$('num');n.style.opacity=cl((t-1.3)*4);n.textContent=v.toFixed(D.dec);
+ show('brand',t,0,0.3,20);pop('chip',t,0.15,0.35);show('title',t,0.25,0.35);show('sub',t,0.45,0.35);
+ $('lab').style.opacity=1;$('line').style.opacity=1;
+ const v=D.from+(D.to-D.from)*eo(pr(t,0,1.6));const n=$('num');n.style.opacity=1;n.textContent=v.toFixed(D.dec);
  const over=v>D.lineVal;n.style.color=over?'#E8603C':'#2B1D16';
- const s=pr(t,4.2,4.5);n.style.transform=`scale(${1+0.07*Math.sin(Math.PI*s)}) translateX(${over&&t<4.6?Math.sin(t*90)*6:0}px)`;
- pop('stamp',t,4.3);
- D.rows.forEach((r,i)=>{show('r'+i,t,5.4+i*0.5,0.45,50);const k=eo(pr(t,5.6+i*0.5,7.8+i*0.4));$('r'+i).querySelector('span').textContent=Math.round(r[4]*k)+r[5]+'째 '+(r[3].includes('하락')?'↓':'↑')});
- if(t>=9.2){const h=eo(pr(t,9.2,9.6));for(const id of ['g1','g2','sub'])$(id).style.opacity=1-h;}
- const ce=pr(t,9.6,10.1);$('cta').style.opacity=cl(ce*2);$('cta').style.transform=`scale(${ce<=0?0.7:0.7+0.3*bo(ce)})`;
- $('src').style.opacity=cl((t-9.9)*3);
+ const s=pr(t,1.6,1.9);n.style.transform=`scale(${1+0.1*Math.sin(Math.PI*s)}) translateX(${over&&t<2.0?Math.sin(t*90)*7:0}px)`;
+ pop('stamp',t,1.7,0.4);
+ D.rows.forEach((r,i)=>{show('r'+i,t,2.6+i*0.35,0.35,50);const k=eo(pr(t,2.8+i*0.35,4.4+i*0.3));$('r'+i).querySelector('span').textContent=Math.round(r[4]*k)+r[5]+'째 '+(r[3].includes('하락')?'↓':'↑')});
+ const w=wipe(t,5.9,0.55),sw=t>=6.17;if(sw)for(const id of ['g1','g2','sub'])$(id).style.opacity=0;
+ const ce=pr(t,6.2,6.6);$('cta').style.opacity=sw?cl(ce*2):0;$('cta').style.transform=`scale(${ce<=0?0.7:0.7+0.3*bo(ce)})`;
+ $('src').style.opacity=cl((t-6.5)*3);
 }
 draw(0);
 </script></body></html>
