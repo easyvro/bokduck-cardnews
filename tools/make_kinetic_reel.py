@@ -3,6 +3,7 @@
 spec 예:
 {"out": "폴더/YYYY-MM-DD-주제-reel.mp4",
  "src": "출처 · 기관 자료명(날짜) · 보도",
+ "bg": "rail",   # 주제별 배경: city(기본, 공고·통계) / rail(교통) / key(전세·계약·이사) / coin(세금·대출·지원금) / doc(판례·서류·퀴즈)
  "scenes": [
   {"type": "hook",   "theme": "o", "l1": "3호선이", "l2": "하남까지?", "sub": "언제 타는지 10초 정리", "sec": 1.5},
   {"type": "big",    "theme": "c", "k": "작은 제목", "v": "큰 한 줄", "d": "설명", "sec": 1.7},
@@ -23,7 +24,7 @@ def tx(s): return str(s).replace('<y>', '<span class="y">').replace('</y>', '</s
 CSS = '''
 .sc{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;flex-direction:column;justify-content:flex-start;padding:430px 90px 0;overflow:hidden}
 .o{background:#E8603C;color:#fff}.c{background:#FFF4E6}.d{background:#2B1D16;color:#FFF4E6}
-.sc>*{position:relative;z-index:2}.sc>.sky{position:absolute;left:0;bottom:0;z-index:0}
+.sc>*{position:relative;z-index:2}.sc>.sky{position:absolute;left:0;bottom:0;z-index:0}.sc>.mot{position:absolute;left:0;bottom:0;z-index:1}
 .h1{font-size:170px;font-weight:900;letter-spacing:-.05em;line-height:1.05}.h2{font-size:116px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
 .m{font-size:56px;font-weight:800;line-height:1.3}.y{color:#FFB547}.r{color:#B83A22}.o .r{color:#2B1D16}.w{display:inline-block}
 .k{font-size:52px;font-weight:800;margin-bottom:18px}.o .k{color:#2B1D16}.c .k{color:#B83A22}
@@ -39,8 +40,16 @@ function skyline(fill,win,winOn,seed,crane){const r=rnd(seed);let g='',x=-40;
   if(r()<0.35)g+=`<rect x="${x+w/2-4}" y="${y-60}" width="8" height="60" fill="${fill}"/>`;x+=w+8+r()*20}
  if(crane)g+=`<g fill="none" stroke="${fill}" stroke-width="14"><path d="M980 1920V900"/><path d="M700 920H1260"/><path d="M980 900L760 920M980 900L1200 920"/><path d="M760 920V1060"/></g><rect x="735" y="1060" width="50" height="40" fill="${fill}"/>`;
  return `<svg class="sky" width="1400" height="1920" viewBox="0 0 1400 1920">${g}</svg>`}
+const MOT={
+ key:(f,h)=>`<circle cx="0" cy="0" r="62" fill="none" stroke="${f}" stroke-width="34"/><rect x="58" y="-16" width="190" height="32" rx="8" fill="${f}"/><rect x="180" y="10" width="28" height="52" fill="${f}"/><rect x="224" y="10" width="24" height="38" fill="${f}"/>`,
+ coin:(f,h)=>`<circle r="92" fill="${f}"/><circle r="70" fill="none" stroke="${h}" stroke-width="9"/><path d="M-38 -26L-19 30L0 -20L19 30L38 -26M-46 0H46" fill="none" stroke="${h}" stroke-width="10" stroke-linejoin="round"/>`,
+ doc:(f,h)=>`<rect x="-80" y="-105" width="160" height="210" rx="14" fill="${f}"/><path d="M-50 -60H50M-50 -20H50M-50 20H20" stroke="${h}" stroke-width="12" stroke-linecap="round"/><circle cx="42" cy="66" r="20" fill="none" stroke="${h}" stroke-width="8"/>`};
+function motif(kind,f,h){
+ if(kind==='rail')return `<svg class="mot" data-k="rail" width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="0" y="1560" width="1080" height="18" fill="${f}"/><g id="x">${[0,1,2].map(i=>`<g transform="translate(${-1000+i*330} 1400)"><rect width="316" height="150" rx="26" fill="${f}"/>${[0,1,2,3].map(k=>`<rect x="${26+k*70}" y="32" width="50" height="52" rx="8" fill="${h}"/>`).join('')}<circle cx="70" cy="152" r="16" fill="${f}"/><circle cx="246" cy="152" r="16" fill="${f}"/></g>`).join('')}</g></svg>`;
+ if(!MOT[kind])return '';
+ return `<svg class="mot" data-k="${kind}" width="1080" height="1920" viewBox="0 0 1080 1920">${[[190,1330,-18,1],[800,1250,14,1.15],[500,1500,-8,.9]].map(([x,y,r,c])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${c})">${MOT[kind](f,h)}</g>`).join('')}</svg>`}
 document.addEventListener('DOMContentLoaded',()=>{const P={o:['#D4512F','#FFB547',.25],c:['#F1E1CC','#FFFFFF',0],d:['#3A2A21','#FFB547',.35]};
- document.querySelectorAll('.sc').forEach((el,i)=>{const k=el.dataset.th;const [f,w,on]=P[k];el.insertAdjacentHTML('afterbegin',skyline(f,w,on,1234+i*77,i%2==0))})});'''
+ document.querySelectorAll('.sc').forEach((el,i)=>{const k=el.dataset.th;const [f,w,on]=P[k];const M={o:['#BE4425','#F6A98F'],c:['#E3CBAA','#FFF4E6'],d:['#57443A','#FFB547']}[k];el.insertAdjacentHTML('afterbegin',skyline(f,w,on,1234+i*77,i%2==0)+motif(BG,M[0],M[1]))})});'''
 def build(spec):
     sc, js, t = [], [], 0.0
     for i, s in enumerate(spec['scenes']):
@@ -77,8 +86,8 @@ def build(spec):
         sc.append((a, t, p, th, body))
     html = '<!doctype html><html><head><meta charset="utf-8"><!--BASE--><style>' + CSS + '</style></head><body>'
     html += ''.join(f'<div class="sc {th}" data-th="{th}" id="{p}">{b}</div>' for a, e, p, th, b in sc)
-    html += f'<div id="src">{tx(spec.get("src",""))}</div><script>{SKY}\nconst SC={json.dumps([[a, e, p] for a, e, p, th, b in sc])};\n'
-    html += 'function draw(t){for(const [a,b,id] of SC){$(id).style.display=(t>=a&&t<b)?"flex":"none"}document.querySelectorAll(".sky").forEach(e=>e.style.transform=`translateX(${-t*28}px)`);' + ''.join(f'if(t>={a}&&t<{e}){{{j}}}' for (a, e, p, th, b), j in zip(sc, js)) + '}</script></body></html>'
+    html += f'<div id="src">{tx(spec.get("src",""))}</div><script>const BG={json.dumps(spec.get("bg","city"))};\n{SKY}\nconst SC={json.dumps([[a, e, p] for a, e, p, th, b in sc])};\n'
+    html += 'function draw(t){for(const [a,b,id] of SC){$(id).style.display=(t>=a&&t<b)?"flex":"none"}document.querySelectorAll(".sky").forEach(e=>e.style.transform=`translateX(${-t*28}px)`);document.querySelectorAll(".mot").forEach(e=>{if(e.dataset.k==="rail")e.querySelector("#x").setAttribute("transform",`translate(${(t*420)%2200} 0)`);else e.style.transform=`translateY(${Math.sin(t*2.2)*22}px)`});' + ''.join(f'if(t>={a}&&t<{e}){{{j}}}' for (a, e, p, th, b), j in zip(sc, js)) + '}</script></body></html>'
     return html, t, [(a + e) / 2 + 0.25 for a, e, p, th, b in sc]
 def main():
     spec = json.load(open(sys.argv[1], encoding='utf-8'))

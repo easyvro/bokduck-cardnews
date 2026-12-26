@@ -13,6 +13,7 @@
   - 공통 마지막 장: `CommonOutro` (②~⑤ 뒤에 붙임)
   - Threads 숫자 카드: `ThreadsStat` (흰 바탕 1장, 검증된 숫자 비교·변화를 보여줄 때만. 출처 줄 필수)
 - `tools/render.py` — `.dc.html` → PNG 변환 (Playwright + Chrome)
+- `tools/make_kinetic_reel.py` — 릴스 기본 형식(2026-12-26~): 풀스크린 큰 글자 + 주제별 직접 그린 배경, spec JSON → mp4 (사용법은 파일 맨 위)
 - `fonts/` — Pretendard Variable (SIL Open Font License)
 - `YYYY-MM-DD-주제/` — 날짜별 게시 이미지. 파일명 `YYYY-MM-DD-주제-N.png`
 
