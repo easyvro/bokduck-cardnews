@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><!--BASE-->
+<style>
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;flex-direction:column;justify-content:center;padding:0 90px}
+.o{background:#E8603C;color:#fff}.c{background:#FFF4E6}.d{background:#2B1D16;color:#FFF4E6}
+.h1{font-size:170px;font-weight:900;letter-spacing:-.05em;line-height:1.05}
+.h2{font-size:110px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.m{font-size:56px;font-weight:800;line-height:1.3}
+.y{color:#FFB547}.r{color:#B83A22}
+.w{display:inline-block}
+#map{position:relative;height:420px;margin-top:60px}
+#ln{position:absolute;left:40px;top:190px;height:26px;background:#E8603C;border-radius:13px}
+.st{position:absolute;top:174px;width:58px;height:58px;border-radius:50%;background:#fff;border:12px solid #E8603C}
+.lb{position:absolute;top:270px;font-size:44px;font-weight:900;white-space:nowrap}
+.small{position:absolute;left:90px;right:90px;bottom:120px;font-size:26px;font-weight:600;line-height:1.4;opacity:.75}
+.tag{position:absolute;left:90px;top:150px;font-size:34px;font-weight:900;padding:10px 26px;border-radius:999px;background:#2B1D16;color:#FFF4E6}
+.strike{position:relative;display:inline-block}.strike i{position:absolute;left:-6px;top:52%;height:14px;background:#FFB547;border-radius:7px}
+</style></head><body>
+<div class="sc o" id="s1"><div class="h1"><span class="w" id="a1">3호선이</span><br><span class="w" id="a2">하남까지?</span></div><div class="m" id="a3" style="margin-top:40px;color:#2B1D16">언제 타는지 10초 정리</div></div>
+<div class="sc c" id="s2"><div class="tag" style="background:#E8603C;color:#fff">노선</div><div class="h2"><span id="km">0.0</span>km</div><div class="m r" id="b1">오금역 → 하남시청역</div>
+<div id="map"><div id="ln"></div><div class="st" id="d0" style="left:20px"></div>
+<div class="st" id="d1" style="left:190px"></div><div class="st" id="d2" style="left:330px"></div><div class="st" id="d3" style="left:470px"></div><div class="st" id="d4" style="left:610px"></div><div class="st" id="d5" style="left:750px"></div><div class="st" id="d6" style="left:850px"></div>
+<div class="lb" style="left:0">오금</div><div class="lb" style="left:720px">하남시청</div></div>
+<div class="m" id="b2">새 역 <b class="r">6곳</b> (방이동 1 · 감일·교산 5)</div></div>
+<div class="sc d" id="s3"><div class="m" id="c1">착공 목표</div><div class="h1 y" id="c2">2027</div><div class="m" id="c3" style="margin-top:60px">개통 목표</div><div class="h1" id="c4">2032</div></div>
+<div class="sc o" id="s4"><div class="m" id="e1" style="color:#2B1D16">교산 → 고속터미널</div><div class="h2" id="e2" style="margin-top:20px"><span class="strike">버스 70분<i id="sk"></i></span></div><div class="h1" id="e3" style="margin-top:30px">약 30분 단축</div></div>
+<div class="sc c" id="s5"><div class="h2" id="f1">'3호선 역세권<br>예정' 광고?</div><div class="m r" id="f2" style="margin-top:50px">개통 2032년과<br>내 이사 시점부터 맞춰보기</div></div>
+<div class="sc d" id="s6"><div class="h2" id="g1">하남·송파 사는<br>친구한테<br><span class="y">보내주세요</span></div><div class="m" id="g2" style="margin-top:60px;color:#E8603C">그래서 3호선이 하남까지…</div></div>
+<div class="small" id="src">국토부 송파하남선 기본계획(2025.7) · MTN·한국경제·서울신문 보도 · 일정은 목표 기준</div>
+<script>
+const S=[[0,1.5,'s1'],[1.5,3.4,'s2'],[3.4,5.2,'s3'],[5.2,6.9,'s4'],[6.9,8.5,'s5'],[8.5,10.2,'s6']];
+function draw(t){
+ for(const [a,b,id] of S){$(id).style.display=(t>=a&&t<b)?'flex':'none'}
+ const src=$('src');src.style.color=(t<1.5||(t>=5.2&&t<6.9))?'#2B1D16':(t>=3.4&&t<5.2)||t>=8.5?'#FFF4E6':'#6B5648';
+ pop('a1',t,0.0,0.35);pop('a2',t,0.3,0.4);show('a3',t,0.8,0.35);
+ if(t>=1.5&&t<3.4){show('b1',t,1.55,0.3);count('km',t,1.6,0.9,0,11.7,x=>x.toFixed(1));
+  const k=eo(pr(t,1.6,2.5));$('ln').style.width=(40+820*k)+'px';
+  ['d0','d1','d2','d3','d4','d5','d6'].forEach((d,i)=>{const x=pr(t,1.6+i*0.13,1.8+i*0.13);$(d).style.transform=`scale(${x<=0?0:bo(x)})`});
+  show('b2',t,2.5,0.3)}
+ if(t>=3.4&&t<5.2){show('c1',t,3.4,0.25);pop('c2',t,3.5,0.4);show('c3',t,4.1,0.25);pop('c4',t,4.2,0.45)}
+ if(t>=5.2&&t<6.9){show('e1',t,5.2,0.25);show('e2',t,5.35,0.3);$('sk').style.width=(eo(pr(t,5.8,6.1))*100+4)+'%';pop('e3',t,6.05,0.4)}
+ if(t>=6.9&&t<8.5){pop('f1',t,6.9,0.4);show('f2',t,7.5,0.35)}
+ if(t>=8.5){pop('g1',t,8.5,0.45);show('g2',t,9.4,0.4)}
+}
+</script></body></html>
