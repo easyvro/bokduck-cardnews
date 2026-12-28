@@ -16,6 +16,7 @@ spec 예:
 - theme: o 주황 / c 크림 / d 어두움(창문 불빛). 배경은 직접 그린 아파트 스카이라인(+크레인)이 천천히 흐름 — 남의 사진 안 씀
 - 텍스트 안 <y>..</y>는 노랑, <r>..</r>는 빨강 강조
 - 7~12초 권장, 첫 장면은 hook, 마지막은 cta(loop 문구가 첫 화면 질문으로 이어지게)
+- 첫 장면(hook)은 0초 프레임부터 글자가 다 보임(썸네일 비지 않게, 2026-12-28) — 큰 글자가 살짝 커졌다 줄어드는 효과. Buffer 업로드 시 video.metadata.thumbnailOffset 1200도 함께 지정
 - --still: 장면마다 중간 프레임 PNG만 저장(<out>-sN.png)
 """
 import json, os, sys, subprocess, html as H
@@ -40,6 +41,7 @@ function skyline(fill,win,winOn,seed,crane){const r=rnd(seed);let g='',x=-40;
   if(r()<0.35)g+=`<rect x="${x+w/2-4}" y="${y-60}" width="8" height="60" fill="${fill}"/>`;x+=w+8+r()*20}
  if(crane)g+=`<g fill="none" stroke="${fill}" stroke-width="14"><path d="M980 1920V900"/><path d="M700 920H1260"/><path d="M980 900L760 920M980 900L1200 920"/><path d="M760 920V1060"/></g><rect x="735" y="1060" width="50" height="40" fill="${fill}"/>`;
  return `<svg class="sky" width="1400" height="1920" viewBox="0 0 1400 1920">${g}</svg>`}
+function punch(id,t,a,d){const x=pr(t,a,a+d),el=$(id);el.style.opacity=1;el.style.transform=`scale(${1.12-0.12*eo(x)})`}
 const MOT={
  key:(f,h)=>`<circle cx="0" cy="0" r="62" fill="none" stroke="${f}" stroke-width="34"/><rect x="58" y="-16" width="190" height="32" rx="8" fill="${f}"/><rect x="180" y="10" width="28" height="52" fill="${f}"/><rect x="224" y="10" width="24" height="38" fill="${f}"/>`,
  coin:(f,h)=>`<circle r="92" fill="${f}"/><circle r="70" fill="none" stroke="${h}" stroke-width="9"/><path d="M-38 -26L-19 30L0 -20L19 30L38 -26M-46 0H46" fill="none" stroke="${h}" stroke-width="10" stroke-linejoin="round"/>`,
@@ -57,7 +59,7 @@ def build(spec):
         ty = s['type']
         if ty == 'hook':
             body = f'<div class="h1"><span class="w" id="{p}a">{tx(s["l1"])}</span><br><span class="w" id="{p}b">{tx(s.get("l2",""))}</span></div><div class="m" id="{p}c" style="margin-top:40px;{"color:#2B1D16" if th=="o" else ""}">{tx(s.get("sub",""))}</div>'
-            js.append(f"pop('{p}a',t,{a},0.35);pop('{p}b',t,{a+0.3},0.4);show('{p}c',t,{a+0.8},0.35);")
+            js.append(f"punch('{p}a',t,{a},0.45);punch('{p}b',t,{a+0.1},0.5);show('{p}c',t,{a-1},0.01);")
         elif ty == 'big':
             body = f'<div class="k" id="{p}a">{tx(s.get("k",""))}</div><div class="h2" id="{p}b">{tx(s["v"])}</div><div class="m" id="{p}c" style="margin-top:40px">{tx(s.get("d",""))}</div>'
             js.append(f"show('{p}a',t,{a},0.25);pop('{p}b',t,{a+0.1},0.4);show('{p}c',t,{a+0.6},0.3);")
